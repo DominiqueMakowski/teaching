@@ -1,72 +1,1069 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
     <head>
-        <meta charset="UTF-8" />
-        <!-- REPO TITLE -->
-        <title>Dom's Teaching</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Teaching · Dominique Makowski</title>
+        <meta
+            name="description"
+            content="Lecture slides and workshop materials by Dominique Makowski (University of Sussex): Bayesian statistics, interoception and psychophysiology, R, Python, GitHub and agentic coding."
+        />
+        <meta name="author" content="Dominique Makowski" />
+        <link rel="canonical" href="https://dominiquemakowski.com/teaching/" />
+        <link rel="icon" type="image/png" href="https://dominiquemakowski.com/img/favicon.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Dominique Makowski" />
+        <meta property="og:title" content="Teaching · Dominique Makowski" />
+        <meta
+            property="og:description"
+            content="Lecture slides and workshop materials: Bayesian statistics, interoception and psychophysiology, R, Python, GitHub and agentic coding."
+        />
+        <meta property="og:url" content="https://dominiquemakowski.com/teaching/" />
+        <meta property="og:image" content="https://dominiquemakowski.com/img/teaching.jpg" />
+        <meta name="color-scheme" content="light dark" />
 
+        <!--
+            Same look as dominiquemakowski.com (colours, type, cards).
+            Statistics and Interoception side by side, then other workshops & guest lectures.
+
+            New year of Bayesian Statistics: copy one <button role="tab"> and its
+            <div role="tabpanel">, put them FIRST in their lists (the first one is
+            shown by default), and give only that new button aria-selected="true"
+            (the others get aria-selected="false" tabindex="-1", and their panels `hidden`).
+            Older years stay reachable by link, e.g. /teaching/#bayesian-2025
+
+            New year of the Interoception lecture: add an <a class="year latest"> link
+            FIRST in each version's .years list, and remove "latest" (and the →) from
+            the previous one.
+        -->
         <style>
+            :root {
+                --bg: #faf8f4;
+                --card: #ffffff;
+                --text: #1d1f1c;
+                --muted: #6a6d66;
+                --rule: #e6e2d9;
+                --accent: #2f6b4f;
+                --on-accent: #ffffff;
+                --accent-soft: #e4efe8;
+                --shadow: rgba(40, 36, 28, 0.28);
+                --band: var(--bg);
+                --band-alt: #efe9dd;
+                --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+                --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --bg: #131513;
+                    --card: #1b1e1b;
+                    --text: #e9e7e2;
+                    --muted: #9a9d95;
+                    --rule: #2c302c;
+                    --accent: #8cc7a6;
+                    --on-accent: #10201a;
+                    --accent-soft: #223129;
+                    --shadow: rgba(0, 0, 0, 0.6);
+                    --band-alt: #202320;
+                }
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
             body {
-                font-family: Arial, sans-serif;
-                background-color: #f5f5f5;
                 margin: 0;
-                padding: 0;
+                background: var(--bg);
+                color: var(--text);
+                font-family: var(--sans);
+                font-size: 17px;
+                line-height: 1.5;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            main {
+                max-width: 1040px;
+                margin: 0 auto;
+                padding: 72px 24px 0;
+            }
+
+            a {
+                color: var(--text);
+                font-weight: 600;
+                text-decoration: underline;
+                text-decoration-color: var(--rule);
+                text-decoration-thickness: 2px;
+                text-underline-offset: 4px;
+            }
+
+            a:hover {
+                text-decoration-color: var(--accent);
+            }
+
+            a:focus-visible,
+            button:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 3px;
+            }
+
+            /* Header */
+
+            header {
+                display: flex;
+                align-items: center;
+                gap: 28px;
+            }
+
+            .avatar {
+                display: block;
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                object-fit: cover;
+                flex-shrink: 0;
+            }
+
+            h1 {
+                margin: 0;
+                font-family: var(--serif);
+                font-size: clamp(1.9rem, 5vw, 2.7rem);
+                font-weight: 600;
+                line-height: 1.1;
+                letter-spacing: -0.01em;
+            }
+
+            .tagline {
+                margin: 6px 0 0;
+                color: var(--muted);
+                font-size: 0.98rem;
+            }
+
+            .pills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-top: 16px;
+            }
+
+            .pills a {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                padding: 5px 13px 5px 11px;
+                border: 1px solid var(--rule);
+                border-radius: 999px;
+                background: var(--card);
+                font-size: 0.85rem;
+                text-decoration: none;
+                transition: border-color 0.15s, color 0.15s;
+            }
+
+            .pills svg {
+                width: 15px;
+                height: 15px;
+                flex-shrink: 0;
+                fill: currentColor;
+            }
+
+            .pills a:hover {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+
+            .bio {
+                max-width: 760px;
+                margin: 44px 0 0;
+                line-height: 1.65;
+            }
+
+            /* Bands: full-width strips alternating light and dark cream, as on the home page */
+
+            section {
+                margin-top: 36px;
+            }
+
+            .band {
+                --fill: var(--band);
+                margin-top: 0;
+                padding: 36px 0 44px;
+                background: var(--fill);
+                box-shadow: 0 0 0 100vmax var(--fill);
+                clip-path: inset(0 -100vmax);
+            }
+
+            .band:nth-child(even of .band) {
+                --fill: var(--band-alt);
+            }
+
+            .bio + .band {
+                margin-top: 44px;
+            }
+
+            .section-head {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 16px;
+            }
+
+            h2 {
+                margin: 0 0 14px;
+                font-family: var(--serif);
+                font-size: 1.3rem;
+                font-weight: 400;
+                font-style: italic;
+                color: var(--accent);
+            }
+
+            .more {
+                color: var(--muted);
+                font-size: 0.88rem;
+                text-decoration: none;
+                white-space: nowrap;
+            }
+
+            .more:hover {
+                color: var(--accent);
+            }
+
+            /* Statistics and Interoception side by side. Each column shares rows
+               (heading, lede, content) with the other, so the first cards line up
+               even when one lede runs longer. */
+
+            .pair {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: 24px;
+            }
+
+            .pair > section {
+                display: grid;
+                grid-row: span 2;
+                grid-template-rows: subgrid;
+                align-content: start;
+                margin-top: 0;
+            }
+
+            .stack {
                 display: flex;
                 flex-direction: column;
+            }
+
+            /* Side by side, both cards end on the same line: the shorter one gets
+               white space at the bottom (its banner keeps the same size) */
+            .pair .stack > .courses {
+                flex: 1;
+            }
+
+            /* In a column, module cards put their cover on top; every cover has the
+               same 16:7 shape, so the banners side by side are the same height */
+            .pair .course {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: auto 1fr;
+            }
+
+            .pair .cover {
+                min-height: 0;
+                aspect-ratio: 16 / 7;
+                border-right: 0;
+                border-bottom: 1px solid var(--rule);
+            }
+
+            .pair .lectures {
+                columns: 1;
+            }
+
+            /* Modules: one wide card each, with a cover on the left */
+
+            .courses {
+                display: grid;
+                gap: 20px;
+            }
+
+            .course {
+                display: grid;
+                grid-template-columns: 270px minmax(0, 1fr);
+                overflow: hidden;
+                border: 1px solid var(--rule);
+                border-radius: 14px;
+                background: var(--card);
+                scroll-margin-top: 24px;
+            }
+
+            .cover {
+                position: relative;
+                min-height: 220px;
+                background: #0b1726;
+                border-right: 1px solid var(--rule);
+            }
+
+            .cover svg {
+                position: absolute;
+                inset: 0;
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
+
+            .cover.paper {
+                background: #fff5f2;
+            }
+
+            .course-body {
+                padding: 22px 26px 24px;
+            }
+
+            .kicker {
+                margin: 0;
+                color: var(--muted);
+                font-size: 0.78rem;
+                font-weight: 600;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+            }
+
+            h3 {
+                margin: 4px 0 0;
+                font-family: var(--serif);
+                font-size: 1.5rem;
+                font-weight: 600;
+                line-height: 1.2;
+            }
+
+            /* Year switcher */
+
+            .editions {
+                display: flex;
+                flex-wrap: wrap;
                 align-items: center;
-                justify-content: center;
-                height: 100vh;
+                gap: 6px;
+                margin: 18px 0 14px;
             }
-            .container {
-                text-align: center;
-                padding: 20px;
-                background-color: #fff;
-                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+            .editions button {
+                padding: 4px 12px;
+                border: 1px solid var(--rule);
+                border-radius: 999px;
+                background: var(--card);
+                color: var(--text);
+                font: inherit;
+                font-size: 0.84rem;
+                font-variant-numeric: tabular-nums;
+                cursor: pointer;
+                transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+            }
+
+            .editions button:hover {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+
+            .editions button[aria-selected="true"] {
+                border-color: var(--accent);
+                background: var(--accent);
+                color: var(--on-accent);
+                font-weight: 600;
+            }
+
+            /* Numbered lecture list, read down the columns */
+
+            .lectures {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                columns: 2;
+                column-gap: 18px;
+            }
+
+            .lectures li {
+                break-inside: avoid;
+            }
+
+            .lectures a {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 5px 8px 5px 4px;
                 border-radius: 8px;
-            }
-            h1 {
-                color: #333;
-                font-weight: bold;
-            }
-            h2 {
-                color: #9c27b0;
-                text-align: center;
-            }
-            ul {
-                list-style-type: disc;
-                margin-left: 20px;
-                text-align: left;
-            }
-            li {
-                margin: 10px 0;
-            }
-            a {
-                color: #9c27b0;
+                font-size: 0.93rem;
+                font-weight: 500;
                 text-decoration: none;
+                transition: background-color 0.15s, color 0.15s;
             }
-            a:hover {
-                text-decoration: underline;
+
+            .lectures a:hover {
+                background: var(--accent-soft);
+                color: var(--accent);
+            }
+
+            .num {
+                display: grid;
+                place-items: center;
+                flex-shrink: 0;
+                width: 26px;
+                height: 26px;
+                border: 1px solid var(--rule);
+                border-radius: 50%;
+                color: var(--muted);
+                font-family: var(--serif);
+                font-size: 0.82rem;
+                font-weight: 600;
+                font-variant-numeric: lining-nums tabular-nums;
+            }
+
+            .lectures a:hover .num {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+
+            /* One lecture given in several versions: a row per version, each year
+               a direct link to its slides, the most recent one filled in */
+
+            .versions {
+                display: grid;
+                gap: 10px;
+                margin-top: 18px;
+            }
+
+            .version {
+                padding: 12px 14px 14px;
+                border: 1px solid var(--rule);
+                border-radius: 10px;
+            }
+
+            .version-name {
+                margin: 0;
+            }
+
+            .version-name strong {
+                display: block;
+                font-family: var(--serif);
+                font-size: 1.08rem;
+                font-weight: 600;
+            }
+
+            .version-name span {
+                display: block;
+                color: var(--muted);
+                font-size: 0.82rem;
+            }
+
+            .years {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 6px;
+                margin-top: 10px;
+            }
+
+            .year {
+                padding: 4px 12px;
+                border: 1px solid var(--rule);
+                border-radius: 999px;
+                font-size: 0.84rem;
+                font-weight: 500;
+                font-variant-numeric: tabular-nums;
+                text-decoration: none;
+                transition: border-color 0.15s, color 0.15s;
+            }
+
+            .year:hover {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+
+            /* The most recent year: a bigger, filled "Access the slides" button */
+            .year.latest {
+                margin-right: 4px;
+                padding: 8px 18px;
+                border-color: var(--accent);
+                background: var(--accent);
+                color: var(--on-accent);
+                font-size: 0.92rem;
+                font-weight: 600;
+                transition: transform 0.15s ease, box-shadow 0.15s ease;
+            }
+
+            .year.latest:hover {
+                color: var(--on-accent);
+                transform: translateY(-1px);
+                box-shadow: 0 8px 16px -10px var(--shadow);
+            }
+
+            /* Workshops */
+
+            .workshops {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .workshop {
+                display: flex;
+                flex-direction: column;
+                padding: 16px 18px 16px;
+                border: 1px solid var(--rule);
+                border-radius: 12px;
+                background: var(--card);
+            }
+
+            .when {
+                color: var(--muted);
+                font-size: 0.76rem;
+                font-weight: 600;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+            }
+
+            .workshop strong {
+                display: block;
+                margin-top: 2px;
+                font-size: 1.02rem;
+                font-weight: 600;
+                line-height: 1.35;
+            }
+
+            .where {
+                margin: 2px 0 0;
+                color: var(--muted);
+                font-size: 0.88rem;
+            }
+
+            .links {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-top: auto;
+                padding-top: 12px;
+            }
+
+            .links a {
+                padding: 3px 11px;
+                border: 1px solid var(--rule);
+                border-radius: 999px;
+                font-size: 0.8rem;
+                font-weight: 500;
+                text-decoration: none;
+                transition: border-color 0.15s, color 0.15s;
+            }
+
+            .links a:hover {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+
+            .links a.primary {
+                border-color: var(--accent);
+                color: var(--accent);
+                font-weight: 600;
+            }
+
+            footer {
+                padding: 28px 0 40px;
+                color: var(--muted);
+                font-size: 0.85rem;
+            }
+
+            footer a {
+                color: var(--muted);
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .year.latest,
+                .year.latest:hover {
+                    transform: none;
+                    transition: none;
+                }
+            }
+
+            /* Narrow screens: cover on top, everything in one column */
+
+            /* Medium screens: the two topic columns stack */
+
+            @media (max-width: 860px) {
+                .pair {
+                    grid-template-columns: 1fr;
+                }
+
+                .pair > section {
+                    display: block;
+                    grid-row: auto;
+                }
+
+                .pair > section + section {
+                    margin-top: 36px;
+                }
+            }
+
+            @media (max-width: 720px) {
+                main {
+                    padding: 40px 16px 0;
+                }
+
+                header {
+                    gap: 18px;
+                    align-items: flex-start;
+                }
+
+                .avatar {
+                    width: 76px;
+                    height: 76px;
+                }
+
+                .bio {
+                    margin-top: 28px;
+                    font-size: 0.97rem;
+                }
+
+                .band {
+                    padding: 28px 0 32px;
+                }
+
+                .bio + .band {
+                    margin-top: 32px;
+                }
+
+                .course {
+                    grid-template-columns: 1fr;
+                }
+
+                .cover {
+                    min-height: 0;
+                    aspect-ratio: 16 / 6;
+                    border-right: 0;
+                    border-bottom: 1px solid var(--rule);
+                }
+
+                .course-body {
+                    padding: 18px 16px 18px;
+                }
+
+                h3 {
+                    font-size: 1.3rem;
+                }
+
+                .lectures {
+                    columns: 1;
+                }
+
+                .workshops {
+                    grid-template-columns: 1fr;
+                    gap: 10px;
+                }
             }
         </style>
+        <noscript>
+            <!-- Without JavaScript the year buttons do nothing, so show every edition -->
+            <style>
+                [role="tabpanel"][hidden] {
+                    display: block;
+                }
+                [role="tabpanel"] {
+                    margin-top: 18px;
+                }
+                [role="tabpanel"]::before {
+                    content: attr(data-year);
+                    display: block;
+                    margin-bottom: 8px;
+                    color: var(--muted);
+                    font-size: 0.82rem;
+                    font-weight: 600;
+                }
+                .editions {
+                    display: none;
+                }
+            </style>
+        </noscript>
     </head>
     <body>
-        <div class="container">
-            <img
-                src="https://realitybending.github.io/media/ReBeL_LogoOnly_hu43f9474a7b47cfb59c41895962a4d3bc_15500_1200x0_resize_lanczos_3.png"
-                alt="Reality Bending Lab ReBeL Logo"
-                width="300px"
-            />
-            <!-- REPO TITLE -->
-            <h1>Dom's Teaching</h1>
-            <p>
-                Welcome to the repository. You can access the different elements
-                from the README page:
+        <main>
+            <header>
+                <a href="https://dominiquemakowski.com/" aria-label="Back to dominiquemakowski.com"
+                    ><img class="avatar" src="https://dominiquemakowski.com/img/avatar.jpg" alt="" width="120" height="120"
+                /></a>
+                <div>
+                    <h1>Teaching</h1>
+                    <p class="tagline">Dominique Makowski · University of Sussex, Brighton</p>
+                    <nav class="pills" aria-label="Links">
+                        <a href="https://dominiquemakowski.com/"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z" /></svg
+                            >dominiquemakowski.com</a
+                        >
+                        <a href="https://realitybendinglab.com/information/services/"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v4H2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 2v2h6V5zM2 15h8v2h4v-2h8v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"
+                                /></svg
+                            >Book a workshop</a
+                        >
+                        <!-- Brand icon from Simple Icons (CC0) -->
+                        <a href="https://github.com/DominiqueMakowski/teaching"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path
+                                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                                /></svg
+                            >Source on GitHub</a
+                        >
+                    </nav>
+                </div>
+            </header>
+
+            <p class="bio">
+                Slides from the modules I teach at the University of Sussex, and from workshops I have given elsewhere. Modules that run
+                every year keep their past editions: use the year buttons to go back to the slides as they were taught then.
             </p>
-            <h2>
-                <a href="https://github.com/DominiqueMakowski/teaching"
-                    >➡️ README ⬅️</a
-                >
-            </h2>
-        </div>
+
+            <!-- ======================= STATISTICS | INTEROCEPTION (side by side) ======================= -->
+
+            <div class="pair band">
+                <!-- ---------------------------------- STATISTICS ---------------------------------- -->
+                <section aria-labelledby="statistics-title">
+                    <h2 id="statistics-title">Statistics</h2>
+                    <div class="stack">
+                        <div class="courses">
+                            <!-- ---------- Bayesian Statistics ---------- -->
+                            <article class="course" id="bayesian">
+                                <div class="cover" aria-hidden="true">
+                                    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+                                        <defs>
+                                            <path
+                                                id="post"
+                                                vector-effect="non-scaling-stroke"
+                                                d="M0 200 L118 200 L142 199.6 L152 198.8 L160 197.3 L166 195.3 L172 192.2 L178 187.6 L184 181 L190 172.1 L194 164.6 L198 156 L204 141 L222 88.2 L230 67.6 L234 59.8 L238 54 L242 50.7 L244 50.1 L246 50.1 L248 50.7 L250 52.1 L254 56.6 L258 63.4 L262 72.2 L266 82.6 L284 135.6 L292 156 L298 168.5 L302 175.3 L306 181 L312 187.6 L316 190.9 L322 194.4 L328 196.7 L336 198.5 L344 199.4 L354 199.8 L400 200"
+                                            />
+                                        </defs>
+                                        <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">
+                                            <path d="M0 40H400M0 80H400M0 120H400M0 160H400M0 200H400" />
+                                            <path d="M50 0V240M100 0V240M150 0V240M200 0V240M250 0V240M300 0V240M350 0V240" />
+                                        </g>
+                                        <path
+                                            d="M0 185.9 L18 180.5 L38 173.3 L56 165.9 L100 146.6 L112 141.9 L124 137.7 L138 133.9 L150 131.5 L162 130.2 L174 130.1 L184 130.8 L196 132.6 L208 135.4 L220 139.1 L242 147.5 L298 171.8 L316 178.5 L332 183.6 L348 187.9 L364 191.3 L382 194.2 L400 196.3"
+                                            fill="none"
+                                            stroke="#3ecf8e"
+                                            stroke-width="2"
+                                            stroke-dasharray="6 5"
+                                            stroke-opacity="0.8"
+                                        />
+                                        <g fill="none" stroke="#6aa8ff" stroke-width="1" stroke-opacity="0.35">
+                                            <use href="#post" transform="translate(242.7 0) scale(1.05 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(243.0 0) scale(0.97 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(236.6 0) scale(0.98 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(255.0 0) scale(1.04 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(254.3 0) scale(1.02 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(248.6 0) scale(1.02 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(230.0 0) scale(1.09 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(249.6 0) scale(1.05 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(229.8 0) scale(0.83 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(237.0 0) scale(0.95 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(247.7 0) scale(1.00 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(249.7 0) scale(0.94 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(247.8 0) scale(1.04 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(239.0 0) scale(1.17 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(250.0 0) scale(1.12 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(239.4 0) scale(0.93 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(241.9 0) scale(0.99 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(250.7 0) scale(1.02 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(241.0 0) scale(0.90 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(240.3 0) scale(1.12 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(237.7 0) scale(1.02 1) translate(-245 0)" />
+                                            <use href="#post" transform="translate(248.8 0) scale(0.85 1) translate(-245 0)" />
+                                        </g>
+                                        <use href="#post" fill="none" stroke="#a9cbff" stroke-width="2.5" />
+                                    </svg>
+                                </div>
+                                <div class="course-body">
+                                    <p class="kicker">Module · in R</p>
+                                    <h3>Bayesian Statistics</h3>
+
+                                    <div class="editions" role="tablist" aria-label="Bayesian Statistics: edition">
+                                        <button role="tab" id="tab-bayesian-2026" aria-controls="bayesian-2026" aria-selected="true">
+                                            2026
+                                        </button>
+                                        <button role="tab" id="tab-bayesian-2025" aria-controls="bayesian-2025" aria-selected="false" tabindex="-1">
+                                            2025
+                                        </button>
+                                        <button role="tab" id="tab-bayesian-2024" aria-controls="bayesian-2024" aria-selected="false" tabindex="-1">
+                                            2024
+                                        </button>
+                                    </div>
+
+                                    <div role="tabpanel" id="bayesian-2026" data-year="2026" aria-labelledby="tab-bayesian-2026">
+                                        <ol class="lectures">
+                                            <li><a href="BayesianStatistics/2026/0_RefreshR/"><span class="num">0</span>RefreshR</a></li>
+                                            <li><a href="BayesianStatistics/2026/1_Distributions/"><span class="num">1</span>Distributions</a></li>
+                                            <li><a href="BayesianStatistics/2026/2_Frequentist/"><span class="num">2</span>Frequentist Models</a></li>
+                                            <li><a href="BayesianStatistics/2026/3_Bootstrapping/"><span class="num">3</span>Bootstrapping</a></li>
+                                            <li><a href="BayesianStatistics/2026/4_BayesTheorem/"><span class="num">4</span>Bayes' Theorem</a></li>
+                                            <li>
+                                                <a href="BayesianStatistics/2026/5_BayesFactorsBIC/"><span class="num">5</span>Bayes Factors (BIC approximation)</a>
+                                            </li>
+                                            <li><a href="BayesianStatistics/2026/6_BayesFactors/"><span class="num">6</span>Bayes Factors</a></li>
+                                            <li><a href="BayesianStatistics/2026/7_Posteriors/"><span class="num">7</span>Posteriors</a></li>
+                                            <li><a href="BayesianStatistics/2026/8_LinearModelsPriors/"><span class="num">8</span>Linear Models: Priors</a></li>
+                                            <li>
+                                                <a href="BayesianStatistics/2026/9_LinearModelsPosterior/"><span class="num">9</span>Linear Models: Posteriors</a>
+                                            </li>
+                                            <li>
+                                                <a href="BayesianStatistics/2026/10_ModelComparison/"
+                                                    ><span class="num">10</span>Marginal Effects &amp; Model Comparison</a
+                                                >
+                                            </li>
+                                        </ol>
+                                    </div>
+
+                                    <div role="tabpanel" id="bayesian-2025" data-year="2025" aria-labelledby="tab-bayesian-2025" hidden>
+                                        <ol class="lectures">
+                                            <li><a href="BayesianStatistics/2025/0_RefreshR/"><span class="num">0</span>RefreshR</a></li>
+                                            <li><a href="BayesianStatistics/2025/1_Distributions/"><span class="num">1</span>Distributions</a></li>
+                                            <li><a href="BayesianStatistics/2025/2_Frequentist/"><span class="num">2</span>Frequentist Models</a></li>
+                                            <li><a href="BayesianStatistics/2025/3_Bootstrapping/"><span class="num">3</span>Bootstrapping</a></li>
+                                            <li><a href="BayesianStatistics/2025/4_BayesTheorem/"><span class="num">4</span>Bayes' Theorem</a></li>
+                                            <li>
+                                                <a href="BayesianStatistics/2025/5_BayesFactorsBIC/"><span class="num">5</span>Bayes Factors (BIC approximation)</a>
+                                            </li>
+                                            <li><a href="BayesianStatistics/2025/6_BayesFactors/"><span class="num">6</span>Bayes Factors</a></li>
+                                            <li><a href="BayesianStatistics/2025/7_Posteriors/"><span class="num">7</span>Posteriors</a></li>
+                                            <li><a href="BayesianStatistics/2025/8_LinearModelsPriors/"><span class="num">8</span>Linear Models: Priors</a></li>
+                                            <li>
+                                                <a href="BayesianStatistics/2025/9_LinearModelsPosterior/"><span class="num">9</span>Linear Models: Posteriors</a>
+                                            </li>
+                                            <li>
+                                                <a href="BayesianStatistics/2025/10_ModelComparison/"
+                                                    ><span class="num">10</span>Marginal Means &amp; Model Comparison</a
+                                                >
+                                            </li>
+                                        </ol>
+                                    </div>
+
+                                    <div role="tabpanel" id="bayesian-2024" data-year="2024" aria-labelledby="tab-bayesian-2024" hidden>
+                                        <ol class="lectures">
+                                            <li><a href="BayesianStatistics/2024/1_Distributions/"><span class="num">1</span>Distributions</a></li>
+                                            <li><a href="BayesianStatistics/2024/2_MLE/"><span class="num">2</span>Frequentist Models</a></li>
+                                            <li><a href="BayesianStatistics/2024/3_Bootstrapping/"><span class="num">3</span>Bootstrapping</a></li>
+                                            <li><a href="BayesianStatistics/2024/4_BayesTheorem/"><span class="num">4</span>Bayes' Theorem</a></li>
+                                            <li><a href="BayesianStatistics/2024/5_BayesFactors/"><span class="num">5</span>Bayes Factors</a></li>
+                                            <li><a href="BayesianStatistics/2024/7_Posteriors/"><span class="num">7</span>Posteriors</a></li>
+                                            <li><a href="BayesianStatistics/2024/8_LinearModelsPriors/"><span class="num">8</span>Linear Models: Priors</a></li>
+                                            <li>
+                                                <a href="BayesianStatistics/2024/9_LinearModelsPosterior/"><span class="num">9</span>Linear Models: Posteriors</a>
+                                            </li>
+                                            <li><a href="BayesianStatistics/2024/10_Models/"><span class="num">10</span>Model Comparison</a></li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ---------------------------------- INTEROCEPTION ---------------------------------- -->
+                <section aria-labelledby="interoception-title">
+                    <h2 id="interoception-title">Interoception &amp; Psychophysiology</h2>
+                    <div class="stack">
+                        <div class="courses">
+                            <!-- ---------- Interoception: one lecture, two versions (UG and MSc) ---------- -->
+                            <!-- Each year is a direct link to that year's slides; the first (most recent) is highlighted. -->
+                            <article class="course" id="interoception">
+                                <div class="cover paper" aria-hidden="true">
+                                    <!-- One ECG trace on cardiology paper: 1 mm minor and 5 mm major squares -->
+                                    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+                                        <defs>
+                                            <pattern id="ecg-minor" width="8" height="8" patternUnits="userSpaceOnUse">
+                                                <path d="M8 0H0V8" fill="none" stroke="#f2b5ae" stroke-width="0.5" />
+                                            </pattern>
+                                            <pattern id="ecg-major" width="40" height="40" patternUnits="userSpaceOnUse">
+                                                <rect width="40" height="40" fill="url(#ecg-minor)" />
+                                                <path d="M40 0H0V40" fill="none" stroke="#e4877e" stroke-width="1" />
+                                            </pattern>
+                                        </defs>
+                                        <rect width="400" height="240" fill="#fff5f2" />
+                                        <rect width="400" height="240" fill="url(#ecg-major)" />
+                                        <!-- Full-width trace, centred vertically; beats placed so none hides behind the heart -->
+                                        <path
+                                            fill="none"
+                                            stroke="#1d1f1c"
+                                            stroke-width="1.8"
+                                            stroke-linejoin="round"
+                                            stroke-linecap="round"
+                                            d="M0 157.2 L1 156.6 L9.5 156.1 L11.5 155.2 L13 153.9 L16 148.7 L21.5 133.2 L23 130.6 L24 130.0 L25.5 130.8 L27 133.6 L31.5 146.7 L33.5 151.2 L35.5 154.1 L38 155.8 L40.5 156.4 L44 156.6 L85.5 156.4 L87 155.8 L88.5 154.4 L92.5 146.2 L93.5 145.2 L94 145.2 L95.5 147.1 L98 152.7 L99.5 155.0 L101 156.1 L104.5 156.6 L105.5 157.2 L107 161.9 L107.5 158.4 L108 145.8 L109.5 72.0 L110 63.1 L110.5 72.9 L112 152.7 L113 176.9 L113.5 176.3 L115 161.2 L116 157.2 L117 156.6 L125.5 156.1 L127.5 155.2 L129 153.9 L132 148.7 L137.5 133.2 L139 130.6 L140 130.0 L141.5 130.8 L143 133.6 L147.5 146.7 L149.5 151.2 L151.5 154.1 L154 155.8 L156.5 156.4 L160 156.6 L201.5 156.4 L203 155.8 L204.5 154.4 L208.5 146.2 L209.5 145.2 L210 145.2 L211.5 147.1 L214 152.7 L215.5 155.0 L217 156.1 L220.5 156.6 L221.5 157.2 L223 161.9 L223.5 158.4 L224 145.8 L225.5 72.0 L226 63.1 L226.5 72.9 L228 152.7 L229 176.9 L229.5 176.3 L231 161.2 L232 157.2 L233 156.6 L241.5 156.1 L243.5 155.2 L245 153.9 L248 148.7 L253.5 133.2 L255 130.6 L256 130.0 L257.5 130.8 L259 133.6 L263.5 146.7 L265.5 151.2 L267.5 154.1 L270 155.8 L272.5 156.4 L276 156.6 L317.5 156.4 L319 155.8 L320.5 154.4 L324.5 146.2 L325.5 145.2 L326 145.2 L327.5 147.1 L330 152.7 L331.5 155.0 L333 156.1 L336.5 156.6 L337.5 157.2 L339 161.9 L339.5 158.4 L340 145.8 L341.5 72.0 L342 63.1 L342.5 72.9 L344 152.7 L345 176.9 L345.5 176.3 L347 161.2 L348 157.2 L349 156.6 L357.5 156.1 L359.5 155.2 L361 153.9 L364 148.7 L369.5 133.2 L371 130.6 L372 130.0 L373 130.3 L374.5 132.5 L380.5 149.1 L382 152.1 L384 154.5 L386 155.8 L388.5 156.4 L400 156.6"
+                                        />
+                                        <!-- Anatomical heart icon (Flaticon), a little below the middle -->
+                                        <image href="https://cdn-icons-png.flaticon.com/512/7292/7292483.png" x="4" y="82" width="98" height="98" />
+                                    </svg>
+                                </div>
+                                <div class="course-body">
+                                    <p class="kicker">Lecture · Undergraduate &amp; MSc</p>
+                                    <h3>Interoception</h3>
+
+                                    <div class="versions">
+                                        <div class="version">
+                                            <p class="version-name"><strong>The Embodied Brain</strong><span>Undergraduate · Cognitive Neuroscience</span></p>
+                                            <div class="years">
+                                                <a class="year latest" href="Physiology/2026_UG_CognitiveNeuroscience/">Access the 2026 slides →</a>
+                                                <a class="year" href="Physiology/2025_UG_CognitiveNeuroscience/">2025</a>
+                                                <a class="year" href="Physiology/2024_UG_CognitiveNeuroscience/">2024</a>
+                                            </div>
+                                        </div>
+                                        <div class="version">
+                                            <p class="version-name"><strong>The Body and the Mind</strong><span>MSc Cognitive Neuroscience · Topics in Neuroscience</span></p>
+                                            <div class="years">
+                                                <a class="year latest" href="Physiology/2026_PG_TopicsNeuroscience/">Access the 2026 slides →</a>
+                                                <a class="year" href="Physiology/2025_PG_TopicsNeuroscience/">2025</a>
+                                                <a class="year" href="Physiology/2024_PG_TopicsNeuroscience/">2024</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ============================== WORKSHOPS ============================== -->
+
+            <section class="band" aria-labelledby="workshops-title">
+                <div class="section-head">
+                    <h2 id="workshops-title">Workshops &amp; guest lectures</h2>
+                    <a class="more" href="https://realitybendinglab.com/information/services/">book a workshop →</a>
+                </div>
+                <div class="workshops">
+                    <article class="workshop">
+                        <span class="when">2026 · Lab workshop</span>
+                        <strong>Agentic Coding</strong>
+                        <p class="where">Programming with an AI agent · Reality Bending Lab</p>
+                        <div class="links"><a class="primary" href="AgenticCoding/">Slides</a></div>
+                    </article>
+
+                    <article class="workshop">
+                        <span class="when">December 2025 · Workshop</span>
+                        <strong>GitHub for Psychologists</strong>
+                        <p class="where">MRes in Psychology · University of Sussex</p>
+                        <div class="links"><a class="primary" href="Github/2025_MRes/">Slides</a></div>
+                    </article>
+
+                    <article class="workshop">
+                        <span class="when">October 2025 · Guest lecture</span>
+                        <strong>Discovering Stats: the AI-faces experiment</strong>
+                        <p class="where">Discovering Statistics module · University of Sussex</p>
+                        <div class="links"><a class="primary" href="Reality/2025_DiscoveringStats/">Slides</a></div>
+                    </article>
+
+                    <article class="workshop">
+                        <span class="when">December 2024 · Workshop</span>
+                        <strong>Introduction to Bayesian Statistics</strong>
+                        <p class="where">LaPsyDÉ · Université Paris Cité</p>
+                        <div class="links"><a class="primary" href="BayesianStatistics/2024_LaPsyDe/">Slides</a></div>
+                    </article>
+
+                    <article class="workshop">
+                        <span class="when">April 2024 · Workshop</span>
+                        <strong>Interoception &amp; Psychophysiology</strong>
+                        <p class="where">University of Basel · five parts and a live experiment</p>
+                        <div class="links">
+                            <a class="primary" href="Physiology/2024_Basel/#0">1. Interoception</a>
+                            <a href="Physiology/2024_Basel/#1">2. Physiology</a>
+                            <a href="Physiology/2024_Basel/#2">3. Cardiac</a>
+                            <a href="Physiology/2024_Basel/#3">4. Acquisition</a>
+                            <a href="Physiology/2024_Basel/#4">5. Processing</a>
+                            <a href="Physiology/2024_Basel/experiment/">Experiment</a>
+                        </div>
+                    </article>
+
+                    <article class="workshop">
+                        <span class="when">July 2022 · Workshop</span>
+                        <strong>Advanced Python for Psychologists</strong>
+                        <p class="where">University of Zürich</p>
+                        <div class="links">
+                            <a
+                                class="primary"
+                                href="https://view.officeapps.live.com/op/view.aspx?src=https://dominiquemakowski.github.io/teaching/Python/2022_Zurich/AdvancedPython_2022.pptx"
+                                >Slides</a
+                            >
+                            <a href="https://github.com/DominiqueMakowski/teaching/tree/master/Python/2022_Zurich">Materials</a>
+                        </div>
+                    </article>
+
+                    <article class="workshop">
+                        <span class="when">May 2021 · Workshop</span>
+                        <strong>Introduction to Mixed Models using R</strong>
+                        <p class="where">Clinical Brain Lab · NTU Singapore</p>
+                        <div class="links">
+                            <a class="primary" href="R/2021_05_CBL_MixedModels/2021_05_CBL_MixedModels.html">Slides</a>
+                        </div>
+                    </article>
+
+                    <article class="workshop">
+                        <span class="when">September 2019 · Workshop</span>
+                        <strong>Introduction to R for Psychological Science</strong>
+                        <p class="where">Clinical Brain Lab · NTU Singapore</p>
+                        <div class="links">
+                            <a class="primary" href="R/2019_09_CBL_IntroR/2019_09_CBL_workshop.html">Slides</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <footer>
+                © Dominique Makowski ·
+                <a href="https://realitybendinglab.com/">Reality Bending Lab</a> ·
+                <a href="https://github.com/DominiqueMakowski/teaching">source on GitHub</a>
+            </footer>
+        </main>
+
+        <script>
+            // Year switcher: accessible tabs. Clicking an older year puts it in the
+            // address bar (e.g. #bayesian-2025) so that edition can be linked to.
+            ;(function () {
+                var lists = document.querySelectorAll('[role="tablist"]')
+
+                function select(tabs, tab, focus) {
+                    tabs.forEach(function (t) {
+                        var on = t === tab
+                        t.setAttribute("aria-selected", on ? "true" : "false")
+                        t.tabIndex = on ? 0 : -1
+                        document.getElementById(t.getAttribute("aria-controls")).hidden = !on
+                    })
+                    if (focus) tab.focus()
+                }
+
+                lists.forEach(function (list) {
+                    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'))
+                    list._select = function (tab) {
+                        select(tabs, tab)
+                    }
+                    tabs.forEach(function (tab, i) {
+                        tab.addEventListener("click", function () {
+                            select(tabs, tab)
+                            var url = i === 0 ? location.pathname + location.search : "#" + tab.getAttribute("aria-controls")
+                            try {
+                                history.replaceState(null, "", url)
+                            } catch (e) {}
+                        })
+                        tab.addEventListener("keydown", function (e) {
+                            var j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]
+                            if (j === undefined) return
+                            e.preventDefault()
+                            var next = tabs[(j + tabs.length) % tabs.length]
+                            select(tabs, next, true)
+                            next.click()
+                        })
+                    })
+                })
+
+                function fromHash() {
+                    var id = decodeURIComponent(location.hash.slice(1))
+                    if (!id) return
+                    var tab = document.querySelector('[role="tab"][aria-controls="' + id.replace(/"/g, "") + '"]')
+                    if (!tab) return
+                    tab.parentNode._select(tab)
+                    tab.closest(".course").scrollIntoView()
+                }
+
+                fromHash()
+                window.addEventListener("hashchange", fromHash)
+            })()
+        </script>
     </body>
 </html>
